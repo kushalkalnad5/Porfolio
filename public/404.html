@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kushal Kalnad — Portfolio 2026</title>
+    <script type="text/javascript">
+      // Redirects direct sub-routes back to index.html for GitHub Pages SPA support.
+      // Automatically handles both root user sites (username.github.io/work/...)
+      // and project subdirectory sites (username.github.io/repo-name/work/...).
+      var l = window.location;
+      var segments = l.pathname.split('/').filter(Boolean);
+      var isRootAppRoute = segments.length === 0 || segments[0] === 'work';
+      var pathSegmentsToKeep = l.hostname.endsWith('github.io') && !isRootAppRoute ? 1 : 0;
+
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname
+            .split('/')
+            .slice(0, 1 + pathSegmentsToKeep)
+            .join('/') +
+          '/?/' +
+          l.pathname
+            .slice(1)
+            .split('/')
+            .slice(pathSegmentsToKeep)
+            .join('/')
+            .replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
